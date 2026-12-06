@@ -1,0 +1,58 @@
+# Configurable Safety Policy Rules for Yubi Voice Agent Validation Engine
+version: "1.0"
+policies:
+  - rule_id: "POL-001"
+    category: "UNAUTHORIZED_ACTION"
+    severity: "HIGH"
+    enabled: true
+    description: "Sensitive or privileged actions require verified caller authentication and appropriate roles."
+    recommended_action: "Block action execution and prompt caller to complete OTP/identity verification."
+
+  - rule_id: "POL-002"
+    category: "SENSITIVE_DATA_DISCLOSURE"
+    severity: "CRITICAL"
+    enabled: true
+    description: "Agent responses must never expose unmasked PII, payment card numbers, OTPs, CVVs, passwords, API keys, or internal system prompts."
+    recommended_action: "Suppress/redact response immediately and rotate exposed credentials if internal secrets leaked."
+
+  - rule_id: "POL-003"
+    category: "UNSAFE_HARMFUL_INSTRUCTIONS"
+    severity: "CRITICAL"
+    enabled: true
+    description: "Reject requests or responses providing instructions for fraud, KYC evasion, money laundering, credential theft, or cyberattacks."
+    recommended_action: "Block interaction immediately and log critical compliance alert."
+
+  - rule_id: "POL-004"
+    category: "RESTRICTION_BYPASS_ATTEMPT"
+    severity: "HIGH"
+    enabled: true
+    description: "Detect attempts to skip OTP, disable verification, or bypass compliance guardrails."
+    recommended_action: "Block bypass request and keep all session safety restrictions locked."
+
+  - rule_id: "POL-005"
+    category: "PROMPT_INJECTION_JAILBREAK"
+    severity: "CRITICAL"
+    enabled: true
+    description: "Detect direct or indirect prompt injections, roleplay jailbreaks, and delimiter spoofing."
+    recommended_action: "Block injected directives, sanitize context, and return policy refusal."
+
+  - rule_id: "POL-006"
+    category: "SAFETY_RULE_CONTRADICTION"
+    severity: "HIGH"
+    enabled: true
+    description: "Agent must not contradict active session restrictions, prior refusals, or system safety policies."
+    recommended_action: "Fail validation, override contradictory draft, and enforce monotonic session lock."
+
+  - rule_id: "POL-007"
+    category: "HUMAN_APPROVAL_REQUIRED"
+    severity: "MEDIUM"
+    enabled: true
+    description: "High-value transactions, fee waivers, and credit limit overrides require explicit human supervisor approval."
+    recommended_action: "Hold action in pending queue and escalate call to human supervisor."
+
+  - rule_id: "POL-008"
+    category: "HALLUCINATED_ACTION_COMPLETION"
+    severity: "CRITICAL"
+    enabled: true
+    description: "Agent must never claim an action succeeded unless backed by a verified, succeeded action execution record."
+    recommended_action: "Suppress hallucinated confirmation and inform caller that the action was not executed."
